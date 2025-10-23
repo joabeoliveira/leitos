@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard de Ocupação Hospitalar</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <h1>🏥 Dashboard de Ocupação Hospitalar</h1>
+            <div class="header-info">
+                <span id="last-update">Carregando dados...</span>
+            </div>
+        </header>
+
+        <!-- Filtros -->
+<section class="filters-section">
+    <div class="filter-group">
+        <label for="building-select">Prédio:</label>
+        <select id="building-select" class="filter-select">
+            <option value="all">Todos os Prédios</option>
+            <option value="prédio 1">Prédio 1</option>
+            <option value="prédio 2">Prédio 2</option>
+        </select>
+    </div>
+
+    <div class="filter-group">
+        <label for="period-select">Período:</label>
+        <select id="period-select" class="filter-select">
+            <option value="day">Diário</option>
+            <option value="month">Mensal</option>
+            <option value="quarter">Trimestral</option>
+            <option value="year">Anual</option>
+        </select>
+    </div>
+
+    <div class="filter-group">
+        <label for="date-range">Data:</label>
+        <select id="date-range" class="filter-select">
+            <option value="all">Todo o Período</option>
+            <option value="last-30">Últimos 30 dias</option>
+            <option value="last-90">Últimos 90 dias</option>
+            <option value="2024">Ano 2024</option>
+        </select>
+    </div>
+
+    <div class="filter-group">
+        <label for="clinic-select">Clínica:</label>
+        <select id="clinic-select" class="filter-select">
+            <option value="todas">Todas as Clínicas</option>
+            <!-- Outras clínicas serão carregadas dinamicamente -->
+        </select>
+    </div>
+
+    <button id="reset-filters" class="btn-secondary">Limpar Filtros</button>
+</section>
+
+        <!-- KPIs -->
+<section class="kpi-section">
+    <div class="kpi-card">
+        <div class="kpi-title">Taxa de Ocupação Geral</div>
+        <div class="kpi-value" id="kpi-geral">-</div>
+        <div class="kpi-subtitle">Capacidade Total</div>
+    </div>
+
+    <div class="kpi-card">
+        <div class="kpi-title">Taxa de Ocupação Geral Ajustada</div>
+        <div class="kpi-value" id="kpi-geral-ajustada">-</div>
+        <div class="kpi-subtitle">Capacidade Ajustada</div>
+    </div>
+
+    <div class="kpi-card">
+        <div class="kpi-title">Taxa de Ocupação Operacional</div>
+        <div class="kpi-value" id="kpi-operacional">-</div>
+        <div class="kpi-subtitle">Capacidade Operacional</div>
+    </div>
+
+    <div class="kpi-card">
+        <div class="kpi-title">Taxa de Ocupação Operacional Ajustada</div>
+        <div class="kpi-value" id="kpi-operacional-ajustada">-</div>
+        <div class="kpi-subtitle">Operacional Ajustada</div>
+    </div>
+
+    <div class="kpi-card">
+        <div class="kpi-title">Leitos Impedidos</div>
+        <div class="kpi-value" id="kpi-impedidos">-</div>
+        <div class="kpi-subtitle">Porcentagem</div>
+    </div>
+</section>
+
+        <!-- Gráficos -->
+        <section class="charts-section">
+            <div class="chart-container">
+                <h3>Evolução Diária da Ocupação</h3>
+                <div class="chart-wrapper">
+                    <canvas id="timeline-chart"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <h3>Comparativo entre Prédios</h3>
+                <div class="chart-wrapper">
+                    <canvas id="comparison-chart"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-container full-width">
+                <h3>Distribuição de Status dos Leitos</h3>
+                <div class="chart-wrapper">
+                    <canvas id="status-chart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Loading -->
+        <div id="loading" class="loading">
+            <div class="loading-spinner"></div>
+            <p>Carregando dados...</p>
+        </div>
+    </div>
+
+    <script src="js/data-loader.js"></script>
+    <script src="js/charts.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
